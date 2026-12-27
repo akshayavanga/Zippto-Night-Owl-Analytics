@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zippto Night Owl | Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3ff;--muted:#9fb0c9;--blue:#67a7ff;--cyan:#50d6d0;--orange:#ffb86b;--red:#ff7777;--line:#293952}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172b48 0,#0b1220 38%);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:28px 22px 46px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.title{font-size:clamp(27px,4vw,42px);font-weight:800;margin:7px 0}.sub{color:var(--muted);margin:0}.pill{border:1px solid #42627e;color:#bde9e5;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700}
+.filters{display:flex;gap:12px;align-items:center;margin:24px 0;flex-wrap:wrap}.filters label{color:var(--muted);font-size:13px}.filters select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:linear-gradient(145deg,rgba(23,36,58,.98),rgba(16,27,44,.98));border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #0002}
+.card{padding:18px}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}.value{font-size:28px;font-weight:800;margin:7px 0 2px}.hint{font-size:12px;color:var(--muted)}.positive{color:var(--cyan)}.negative{color:var(--red)}
+.panels{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}.panel{padding:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 4px}.panel p{color:var(--muted);font-size:12px;margin:0 0 14px}.chartbox{height:280px;position:relative}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.insight{padding:18px 20px;background:#102d35;border:1px solid #23615f;border-radius:16px;margin-top:14px}.insight h2{margin:0 0 8px;font-size:17px}.insight p{margin:0;color:#c9e8e5}.foot{color:var(--muted);font-size:11px;margin-top:22px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.panels,.bottom{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.value{font-size:22px}.wrap{padding:20px 12px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="kicker">NIGHTLEDGER · ZIPPTO NIGHT OWL</div><h1 class="title">Late-Night Delivery Analytics</h1><p class="sub">Unit economics, customer behaviour & experiment readout · Launch cohort from 28 Sep 2026 · IST</p></div><div class="pill">DECISION SUPPORT DASHBOARD</div></header>
+<div class="filters"><label for="city">City focus</label><select id="city"><option value="All">All cities</option><option>Bengaluru</option><option>Mumbai</option><option>Gurugram</option><option>Hyderabad</option></select><span class="hint">City selector updates the city GMV view and city insight.</span></div>
+<section class="grid">
+<div class="card"><div class="label">Delivered orders · launch cohort</div><div class="value">174,465</div><div class="hint">Day 131,442 · Night 43,023</div></div>
+<div class="card"><div class="label">Night order share</div><div class="value">24.66%</div><div class="hint">Night defined as 00:00–04:00 IST</div></div>
+<div class="card"><div class="label">Night repeat rate</div><div class="value">48.25%</div><div class="hint">11,401 of 23,629 night customers ordered 2+</div></div>
+<div class="card"><div class="label">Night contribution / order</div><div class="value negative">₹19.92</div><div class="hint">Compared with ₹92.27 during Day</div></div>
+</section>
+<section class="panels">
+<div class="panel"><h2>Net GMV by city</h2><p>Launch cohort · INR · city filter highlights the selected market</p><div class="chartbox"><canvas id="gmvChart"></canvas></div></div>
+<div class="panel"><h2>Day vs Night operating performance</h2><p>Delivered orders · average order value and on-time rate</p><div class="chartbox"><canvas id="periodChart"></canvas></div></div>
+</section>
+<section class="bottom">
+<div class="panel"><h2>Free-delivery experiment</h2><p>Night orders per assigned user · intention-to-treat</p><div class="chartbox"><canvas id="experimentChart"></canvas></div><div class="hint">Treatment lift: +3.20%. Orders/user improved significantly; conversion and AOV did not show significant improvement. Contribution margin/order fell about 5.4%.</div></div>
+<div class="panel"><h2>Weekly night-order lift</h2><p>Free delivery vs control · full weeks only (partial final week excluded)</p><div class="chartbox"><canvas id="weeklyChart"></canvas></div><div class="hint">Lift was positive in 7 of 8 full weeks; the result is not sufficient to justify a universal free-delivery policy.</div></div>
+</section>
+<div class="insight"><h2>Executive takeaway</h2><p>Night demand is meaningful and repeat behaviour is strong, but night unit economics are materially weaker than daytime economics. Avoid a blanket free-delivery rollout. Retain a targeted pilot only where incremental contribution margin clears a defined guardrail, and review city-level economics before expanding.</p></div>
+<div class="foot">Method notes: delivered launch-cohort orders only for the operating KPIs. Night = 00:00–03:59 IST. Refunds are attributed to their original delivered order for net GMV. Experiment uses assigned users (intention-to-treat). Figures reflect the submitted analysis and should be interpreted with the accompanying methodology report.</div>
+</main>
+<script>
+const cityData={Bengaluru:32267523.29,Mumbai:29292680.89,Gurugram:17100106.98,Hyderabad:16890348.57};
+const city=document.getElementById('city');
+const gctx=document.getElementById('gmvChart');
+const gmv=new Chart(gctx,{type:'bar',data:{labels:Object.keys(cityData),datasets:[{label:'Net GMV (₹)',data:Object.values(cityData),backgroundColor:['#67a7ff','#50d6d0','#ffb86b','#a99bff'],borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'₹'+c.raw.toLocaleString('en-IN',{maximumFractionDigits:0})}}},scales:{x:{ticks:{color:'#9fb0c9',callback:v=>'₹'+(v/10000000).toFixed(1)+'Cr'},grid:{color:'#293952'}},y:{ticks:{color:'#edf3ff'},grid:{display:false}}}}});
+city.addEventListener('change',()=>{gmv.data.datasets[0].backgroundColor=Object.keys(cityData).map(k=>city.value==='All'||city.value===k?'#50d6d0':'#3c536e');gmv.update();});
+new Chart(document.getElementById('periodChart'),{type:'bar',data:{labels:['Average order value (₹)','On-time delivery (%)'],datasets:[{label:'Day',data:[559.99,68.90],backgroundColor:'#67a7ff',borderRadius:6},{label:'Night',data:[554.03,68.84],backgroundColor:'#ffb86b',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#edf3ff'}}},scales:{x:{ticks:{color:'#9fb0c9'},grid:{color:'#293952'}},y:{ticks:{color:'#9fb0c9'},grid:{color:'#293952'}}}}});
+new Chart(document.getElementById('experimentChart'),{type:'bar',data:{labels:['Control','Free delivery'],datasets:[{label:'Night orders / assigned user',data:[1.0081,1.0404],backgroundColor:['#67a7ff','#50d6d0'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#edf3ff'},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#9fb0c9'},grid:{color:'#293952'}}}}});
+new Chart(document.getElementById('weeklyChart'),{type:'line',data:{labels:['Sep 28','Oct 5','Oct 12','Oct 19','Oct 26','Nov 2','Nov 9','Nov 16'],datasets:[{label:'Lift (%)',data:[7.04,1.90,3.36,4.56,3.96,4.75,1.41,-2.10],borderColor:'#50d6d0',backgroundColor:'#50d6d033',fill:true,tension:.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#edf3ff'}}},scales:{x:{ticks:{color:'#9fb0c9'},grid:{color:'#293952'}},y:{ticks:{color:'#9fb0c9',callback:v=>v+'%'},grid:{color:'#293952'}}}}});
+</script></body></html>
